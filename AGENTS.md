@@ -1,6 +1,6 @@
 # Documentation
 
-The Jade documentation: a static site. It is one of the repositories of the Jade workspace. The workspace rules are in `../CLAUDE.md`.
+The Jade documentation: a static site. It is one of the repositories of the Jade workspace. The workspace rules are in `../AGENTS.md`.
 
 ## Language
 
@@ -8,7 +8,7 @@ The Jade documentation: a static site. It is one of the repositories of the Jade
 
 ## Markdown
 
-- Load the humanizer skill (`.claude/skills/humanizer`, from https://github.com/blader/humanizer) before writing or editing Markdown: documentation, decisions, pull request descriptions and comments in files.
+- Load the humanizer skill (`.agents/skills/humanizer`, from https://github.com/blader/humanizer) before writing or editing Markdown: documentation, decisions, pull request descriptions and comments in files.
 
 ## Naming
 
@@ -34,14 +34,14 @@ The Jade documentation: a static site. It is one of the repositories of the Jade
 
 - Run project tools through devenv: `devenv shell -- <command>`, or `devenv tasks run <task>` for reusable commands.
 - Reusable commands are devenv tasks (decision D-0008 in the Jade planning database). Do not add another task runner or package manager.
-- Generated files (`.editorconfig`, `.rustfmt.toml`, `.mcp.json`, `.claude/settings.json`, `.claude/skills/`) come from the profile that `devenv.yaml` imports from the Nix repository (`github:JadeCommunity/Nix`). Change the profile there, not the generated files. They are ignored by git.
+- Generated files (`.editorconfig`, `.rustfmt.toml`, `.pi/mcp.json`, `.pi/extensions/`, `.agents/skills/`) come from the profile that `devenv.yaml` imports from the Nix repository (`github:JadeCommunity/Nix`). Change the profile there, not the generated files. They are ignored by git.
 - Skills are installed by devenv tasks with `bunx skills add`. Their versions are pinned in `skills-lock.json`, which is committed.
 
 ## Worktrees
 
 - Each task runs in its own agent session and its own worktree.
-- Create worktrees with `git twig new -b <name> <path> HEAD`, never `git worktree add`. The WorktreeCreate and WorktreeRemove hooks do this for you.
-- Do not remove a worktree by hand. The WorktreeRemove hook removes it only when nothing would be lost.
+- Create worktrees with the `worktree_create` tool or `/worktree create <name>`, never with `git worktree add`. It runs `git twig new -b <name> <path> HEAD` and prepares the worktree's devenv shell.
+- Remove worktrees with the `worktree_remove` tool or `/worktree remove <path>`, never by hand. It removes a worktree only when nothing would be lost.
 - git twig copies only committed files. Commit `devenv.nix` and `devenv.lock` before creating worktrees that depend on them.
 
 ## Validation
