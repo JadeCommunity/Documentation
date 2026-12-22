@@ -64,7 +64,7 @@ A plugin adds an agent to Jade, and from M-0002 other features too. Its code run
 
 ### In M-0001
 
-Only the two plugins that the `jade` program carries load, and their source is in the Desktop repository. Their WebAssembly components reach no files and no network. The programs that they start run as your user, without a sandbox.
+Only the two plugins that the `jade` program carries load, and their source is in the Host repository. Their WebAssembly components reach no files and no network. The programs that they start run as your user, without a sandbox.
 
 The component of an agent plugin sits between the host and its agent. It chooses the arguments and the environment variables that the agent starts with. It decides which requests of the agent reach you, and what the card in the desktop application says about each one. It writes to the input of the agent, so it could answer a request without asking you. Nothing in the host checks what it writes.
 
